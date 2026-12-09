@@ -4,10 +4,10 @@ links:
   - { label: GitHub,   url: "https://github.com/utsav1033" }
   - { label: LinkedIn, url: "https://linkedin.com/in/utsav-khairnar" }
   - { label: Resume,   url: "/resume.pdf" }
-# Two short points under the name, same size as the page text.
+# The intro under the name: one paragraph per line.
 points:
-  - I like building agent harnesses, memory and fast inference.
-  - Currently at [Alma](https://alma.inc), building agents that use computers.
+  - Hi, I’m Utsav, a systems and ML engineer.
+  - "These days I build agents that write faster GPU kernels, and the checks that catch them when they cheat ([latest](#latest)). I’ve worked at [Alma](https://alma.inc), Reliance Industries and Brydgework."
 footer: No pages were dog-eared in the making of this site.
 quote:
   text: There are no random acts… We are all connected… You can no more separate one life from another than you can separate a breeze from the wind…

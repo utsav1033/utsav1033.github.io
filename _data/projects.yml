@@ -1,15 +1,43 @@
+# The first entry with featured: true is shown on its own under "Latest"; the rest under Projects.
+- org: triton-evo-agent
+  url: https://github.com/utsav1033/triton-evo-agent
+  when: December 2026
+  featured: true
+  wide: true
+  items:
+    - points:
+        - "An agent loop that writes LLM decode kernels (4-bit matmul, RMSNorm, SwiGLU) for an NVIDIA T4 in Triton and a Google TPU v5e in Pallas, and keeps a kernel only if it beats the compiler."
+        - "Each draft runs in its own process and must pass five checks before it is timed: no PyTorch fallbacks, odd shapes, overflow, and bit-identical reruns. Speed is scored against the chip’s memory bandwidth, not against slow eager mode."
+        - "The 4-bit matmul ended **12× faster than torch.compile** on the T4 and **2.9× faster than XLA** on the TPU. RMSNorm and SwiGLU barely moved: the compilers were already close to the limit."
+        - "The TPU win came from one cast. Unsigned-to-float is emulated in software there and signed is a single instruction; 4-bit values are never negative, so casting through int32 took it from 0.35 to 0.23 ms."
+      plate: triton
+      fig: 1
+      title: Where the headroom was
+      caption: Share of peak memory bandwidth each kernel reaches. Hollow is the compiler, filled is the evolved kernel. Only the 4-bit matmul had room to win.
+
+- org: carmen
+  url: https://github.com/utsav1033/carmen
+  when: Metal kernels
+  items:
+    - points:
+        - "Claude writes Metal kernels for Apple silicon; carmen trusts none of them. Each is checked against a float64 answer key on inputs the model never sees, then timed against MLX."
+        - "I planted 75 realistic bugs to test the judge. It caught **all 75**; the one-input check most benchmarks use caught 40."
+        - "Fused into Qwen 2.5 0.5B, the kernels make decode **3% faster** with identical output. From 3B up MLX already runs at 97% of bandwidth, so speculative decoding did more: **1.48×** on Qwen 3B."
+      plate: carmen
+      fig: 4
+      title: Seven gates, one secret
+      caption: The model writes kernels but never grades them. Failures go back with where and why; the hidden draw is never shown to it.
+
 - org: qwendoom
   url: https://github.com/utsav1033/qwendoom
   when: a model as a computer
   items:
     - points:
-        - "The real Doom, running inside a language model. Nothing is trained: the weights are set by hand so that every token the model writes is one step of a small computer."
-        - "There’s no OS and no disk. The game is written into the model’s memory once, and from then on the model runs every instruction itself."
-        - "Doom needs megabytes and the machine had 32 KB, so I grew its memory to **12 MB**: the model went from 11 layers to 328."
-        - "At first the first frame was **9 days** away. Skipping the parts of the model that provably can’t change the next token made it **47× faster**, with every token still matching a reference CPU."
-        - "It works: the model booted Doom and drew its first **41 frames**, over 76 million tokens, each one **pixel-for-pixel** what the real machine draws."
+        - "Doom, running inside a language model. Nothing is trained: the weights are set by hand so every token the model writes is one step of a small computer."
+        - "Doom needed megabytes and the machine had 32 KB, so its memory grew to **12 MB** and the model from 11 layers to 328."
+        - "Skipping the layers that provably can’t change the next token made it **47× faster**. It has drawn its first **41 frames**, each pixel-for-pixel what the real machine draws."
       plate: qwendoom
-      fig: 4
+      fig: 5
       title: The model is the machine
       caption: Doom goes into the model’s memory once. After that, each token the model writes is fed back in, and each one is a step of the game.
 
@@ -18,37 +46,21 @@
   when: tiny programs
   items:
     - points:
-        - "A real language model, SmolLM2-135M, run by a C program of **2,946 bytes**: small enough to fit in one QR code."
-        - "It reads the original model files as they are, and writes exactly the same words as the official Hugging Face code, token for token."
-        - "It started as 67,976 bytes of plain C. Eighteen small cuts, each one checked before the next, made it **23× smaller**."
-        - "Scan the QR code, make it runnable, and it writes code."
+        - "SmolLM2-135M, run by **2,946 bytes** of C: small enough to fit in one QR code."
+        - "It reads the original model files and writes the same tokens as the Hugging Face reference."
+        - "It started at 67,976 bytes. Eighteen cuts, each checked before the next, made it **23× smaller**."
       plate: bytesized
-      fig: 5
+      fig: 6
       title: Small enough for a QR code
       caption: The program’s size after each change. The last one lands 7 bytes under what a QR code can hold.
-
-- org: carmen
-  url: https://github.com/utsav1033/carmen
-  when: GPU kernels
-  items:
-    - points:
-        - Claude writes Metal kernels for Apple Silicon and carmen trusts none of them. Each is checked against a float64 answer key on hundreds of inputs, some the model never sees, then timed against MLX with error bars.
-        - "The judge is tested too: I planted 75 realistic bugs and it caught **all 75**, where the one-input check most benchmarks use caught 40. It also caught two of my own false speedups."
-        - "Alone, the kernels beat MLX by up to **1.82×**, wherever MLX runs several small kernels that could be one. Fused into Qwen 2.5 0.5B, they make decode **3% faster** with identical output."
-        - "Bigger models taught me the real limit: from 3B up, MLX already decodes at 97% of memory bandwidth. What helps is reading fewer bytes per token, so speculative decoding made Qwen 3B **1.48× faster** at an 8k prompt."
-      plate: carmen
-      fig: 6
-      title: Seven gates, one secret
-      caption: The model writes kernels but never grades them. Failures go back with where and why; the hidden draw is never shown to it.
 
 - org: tokenp
   url: https://github.com/utsav1033/jalad-local
   when: local inference
   items:
     - points:
-        - Tells you which local LLMs your machine can run, at what quant and how fast, before you download a single gigabyte.
-        - "Fit is **weights + KV cache against usable memory**; speed is **memory bandwidth ÷ bytes read per token**. Both recalibrate from your real runs."
-        - Then it downloads, loads and chats with the pick on ollama, llama.cpp or MLX, and serves it on an OpenAI-compatible API.
+        - "Tells you which local LLMs your machine can run, at what quant and how fast, before you download anything."
+        - "Fit is **weights + KV cache against usable memory**; speed is **bandwidth ÷ bytes read per token**. Both recalibrate from your own runs."
         - "One Rust binary for macOS and Linux: `brew install utsav1033/tap/tokenpati`."
       plate: tokenpati
       fig: 7
@@ -61,10 +73,8 @@
   when: voice agents
   items:
     - points:
-        - A voice agent can only handle what someone wrote a node for.
-        - FlowGap reads its call transcripts and finds what callers actually wanted.
-        - It drafts the nodes the flow is missing.
-        - In 298 test calls, **49% asked for something the flow couldn’t handle.**
+        - "A voice agent can only handle what someone wrote a node for. FlowGap reads its call transcripts, finds what callers actually wanted, and drafts the missing nodes."
+        - "In 298 test calls, **49% asked for something the flow couldn’t handle.**"
       plate: flowgap
       fig: 8
       title: Where calls leak

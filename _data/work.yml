@@ -2,18 +2,16 @@
   url: https://alma.inc
   when: June 2026 – present
   lead: >-
-    I build multi-agent harnesses for pure computer use: agents that do real jobs in Blender,
-    AutoCAD and the like, cheaply and reliably. It’s my first close look at how a startup
-    works, next to some really great people. A few things I worked on:
+    I build multi-agent harnesses for computer use: agents that do real jobs in Blender,
+    AutoCAD and the like, cheaply and reliably.
   items:
     - name: Memory that lasts a whole project
       text: >-
-        One real job runs to hundreds of steps, far more than a model can hold. I built a
-        memory that stays small: the agent works from a short picture of where
-        things stand, keeps everything it has verified, and can go back to any point without
-        redoing the work.
+        A real job runs to hundreds of steps, more than a model can hold. The agent works
+        from a short picture of where things stand, keeps everything it has verified, and
+        can go back to any point without redoing the work.
       plate: memory
-      fig: 1
+      fig: 2
       title: Long-horizon memory
     - name: Knowing why a run failed
       text: >-
@@ -21,7 +19,7 @@
         One command opens any run, from any machine, at the step that broke. What people say
         stays on their Mac unless they opt in.
       plate: tracing
-      fig: 2
+      fig: 3
       title: Tracing a failed run
     - name: along the way...
       points:
