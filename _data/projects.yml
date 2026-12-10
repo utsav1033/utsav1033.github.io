@@ -1,7 +1,7 @@
 # Projects, in page order. wide: true takes a whole row, figure beside the words.
 - org: triton-evo-agent
   url: https://github.com/utsav1033/triton-evo-agent
-  when: December 2026
+  note: Kernels
   wide: true
   items:
     - points:
@@ -16,7 +16,7 @@
 
 - org: bytesized
   url: https://github.com/utsav1033/bytesized
-  when: tiny programs
+  note: Tiny programs
   items:
     - points:
         - "SmolLM2-135M, run by **2,946 bytes** of C: small enough to fit in one QR code."
@@ -29,7 +29,7 @@
 
 - org: qwendoom
   url: https://github.com/utsav1033/qwendoom
-  when: a model as a computer
+  note: A model as a computer
   items:
     - points:
         - "Doom, running inside a language model. Nothing is trained: the weights are set by hand so every token the model writes is one step of a small computer."
@@ -43,7 +43,7 @@
 - org: flowgap
   url: https://github.com/utsav1033/flowgap
   wide: true
-  when: voice agents
+  note: Voice agents
   items:
     - points:
         - "A voice agent can only handle what someone wrote a node for. flowgap reads its call transcripts, finds what callers actually wanted, and drafts the missing nodes."

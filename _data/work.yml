@@ -1,6 +1,7 @@
 - org: Alma
   url: https://alma.inc
   when: June 2026 – present
+  note: Computer use
   lead: >-
     I owned long-horizon memory and evals for our computer-use agents: agents that do
     real jobs in Blender, AutoCAD and the like.
@@ -31,6 +32,7 @@
 
 - org: Reliance Industries
   when: Dec 2025 – Mar 2026
+  note: Systems
   points:
     - "<span class=\"k\">Distributed systems</span>Improved the document-parsing microservice behind the letter-of-credit tool that business operations runs on: each document now takes **23 s instead of 72 s**, over 3,000+ documents a day for 230 sales executives."
     - "<span class=\"k\">ML systems</span>Trained a model that forecasts salt production yield across six regions, **27% more accurate** than the old baseline."
