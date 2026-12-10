@@ -40,13 +40,13 @@
       title: The model is the machine
       caption: Doom goes into the model’s memory once. After that, each token the model writes is fed back in, and each one is a step of the game.
 
-- org: FlowGap
+- org: flowgap
   url: https://github.com/utsav1033/flowgap
   wide: true
   when: voice agents
   items:
     - points:
-        - "A voice agent can only handle what someone wrote a node for. FlowGap reads its call transcripts, finds what callers actually wanted, and drafts the missing nodes."
+        - "A voice agent can only handle what someone wrote a node for. flowgap reads its call transcripts, finds what callers actually wanted, and drafts the missing nodes."
         - "In 298 test calls, **49% asked for something the flow couldn’t handle.**"
       plate: flowgap
       fig: 6
