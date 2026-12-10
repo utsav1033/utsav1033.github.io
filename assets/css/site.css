@@ -11,9 +11,9 @@
   --text:32em;
 }
 :root[data-theme="dark"]{
-  --paper:#161412; --card:#1d1a17; --ink:#e3d3ae; --muted:#a3957a; --hair:#5a5040; --rule:#2f2a24; --red:#d0634a;}
+  --paper:#94754d; --card:#a6875d; --ink:#150e06; --muted:#35260f; --hair:#5a4224; --rule:#7a5d3a; --red:#6f1409;}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --paper:#161412; --card:#1d1a17; --ink:#e3d3ae; --muted:#a3957a; --hair:#5a5040; --rule:#2f2a24; --red:#d0634a;}}
+  --paper:#94754d; --card:#a6875d; --ink:#150e06; --muted:#35260f; --hair:#5a4224; --rule:#7a5d3a; --red:#6f1409;}}
 :root[data-theme="light"]{color-scheme:light} :root[data-theme="dark"]{color-scheme:dark}
 
 *{box-sizing:border-box}
@@ -29,9 +29,11 @@ strong{font-weight:700}
 /* red margin notes, set in blackletter */
 .note{font-family:var(--gothic);color:var(--red);font-size:22px;line-height:1;margin-left:auto;padding-left:1em;white-space:nowrap}
 
-/* in the dark: old paper by candlelight, fine grain and darker edges */
-:root[data-theme="dark"] body{background-image:radial-gradient(ellipse 130% 100% at 50% 35%,transparent 55%,rgba(6,3,1,.4) 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .62  0 0 0 0 .44  0 0 0 0 .26  0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-attachment:fixed,scroll;background-repeat:no-repeat,repeat}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{background-image:radial-gradient(ellipse 130% 100% at 50% 35%,transparent 55%,rgba(6,3,1,.4) 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .62  0 0 0 0 .44  0 0 0 0 .26  0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-attachment:fixed,scroll;background-repeat:no-repeat,repeat}}
+/* dark mode: an older, browner sheet of the same paper, pinned behind the page (a fixed layer, since iOS ignores fixed backgrounds) */
+:root[data-theme="dark"]::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(/assets/paper-old.jpg) center/cover no-repeat}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"])::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(/assets/paper-old.jpg) center/cover no-repeat}}
+:root[data-theme="dark"] body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .62  0 0 0 0 .44  0 0 0 0 .26  0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-color:transparent}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .62  0 0 0 0 .44  0 0 0 0 .26  0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-color:transparent}}
 
 /* ---------- light / dark switch, top left ---------- */
 .theme-toggle{font:inherit;position:absolute;top:calc(3.5em + 4px);right:2.5em;width:40px;height:40px;padding:6px;border:0;background:none;color:var(--muted);cursor:pointer;border-radius:50%}
