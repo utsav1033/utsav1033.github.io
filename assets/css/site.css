@@ -124,7 +124,7 @@ ul.ornate strong{font-weight:700;color:var(--ink)}
 .projects{display:grid;grid-template-columns:1fr 1fr;gap:1.6em 3em;padding-top:.5em}
 .project{min-width:0}
 .project>p{margin:0 0 .9em}
-.project+.project:nth-child(n+3){border-top:1px solid var(--rule);padding-top:1.3em}
+.project+.project:nth-child(n+3),.project.wide+.project{border-top:1px solid var(--rule);padding-top:1.3em}
 /* wide: words left, figure right, across both columns */
 .project.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:3em;align-items:start}
 .project.wide>:not(figure){grid-column:1}
@@ -177,7 +177,7 @@ svg .lnr{fill:none;stroke:var(--red);stroke-width:1.1}
 .empty{color:var(--muted)}
 /* lining figures, so the zero in mem0 never reads as an o */
 .oss .t-name{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
-/* smaller things */
+/* one-line lists: open source */
 .things{list-style:none;margin:0;padding:0;max-width:44em}
 .things li{display:grid;grid-template-columns:10em 7em 1fr;gap:0 1em;align-items:baseline;padding:.35em 0;border-bottom:1px dotted var(--hair)}
 .things li:last-child{border-bottom:0}

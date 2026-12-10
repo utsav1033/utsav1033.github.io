@@ -3,14 +3,6 @@ layout: default
 ---
 {% include header.html %}
 
-{% assign featured = site.data.projects | where: "featured", true | first %}
-{% if featured %}
-<section>
-{% include section-title.html id="latest" title="Latest" icon="chip" %}
-<div class="projects">{% include project.html entry=featured %}</div>
-</section>
-{% endif %}
-
 <section>
 {% include section-title.html id="work" title="Work" icon="bee" %}
 {% for e in site.data.work %}{% include entry.html entry=e %}{% endfor %}
@@ -18,17 +10,12 @@ layout: default
 
 <section>
 {% include section-title.html id="projects" title="Projects" icon="dividers" %}
-<div class="projects">{% for e in site.data.projects %}{% unless e.featured %}{% include project.html entry=e %}{% endunless %}{% endfor %}</div>
+<div class="projects">{% for e in site.data.projects %}{% include project.html entry=e %}{% endfor %}</div>
 </section>
 
 <section>
 {% include section-title.html id="open-source" title="Open source" icon="branch" %}
 <ul class="things oss">{% for x in site.data.oss %}<li><span class="t-name"><a href="{{ x.url }}">{{ x.name }}</a></span><span class="t-kind">{{ x.kind }}</span><span class="t-text">{{ x.text }}</span></li>{% endfor %}</ul>
-</section>
-
-<section>
-{% include section-title.html id="things" title="Smaller things" icon="lamp" %}
-{% include things.html %}
 </section>
 
 <section>

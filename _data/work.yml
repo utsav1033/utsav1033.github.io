@@ -11,7 +11,7 @@
         from a short picture of where things stand, keeps everything it has verified, and
         can go back to any point without redoing the work.
       plate: memory
-      fig: 2
+      fig: 1
       title: Long-horizon memory
     - name: Knowing why a run failed
       text: >-
@@ -19,7 +19,7 @@
         One command opens any run, from any machine, at the step that broke. What people say
         stays on their Mac unless they opt in.
       plate: tracing
-      fig: 3
+      fig: 2
       title: Tracing a failed run
     - name: along the way...
       points:

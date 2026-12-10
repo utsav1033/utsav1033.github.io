@@ -1,8 +1,0 @@
-# Smaller things: one line each. kind is a short tag shown beside the name.
-- name: Feynman, Vol. III
-  url: https://utsav1033.github.io/feynman-vol3/
-  kind: web
-  text: Feynman’s lectures on quantum mechanics with a live demo for every chapter that follows you as you read.
-- name: Uptime Teesko
-  kind: internal CLI
-  text: One terminal screen that pings every model and key our agent depends on, and says which are down and why.
