@@ -1,6 +1,6 @@
 /* ---------- paper and ink ---------- */
 :root{
-  --paper:#d9c59c; --card:#e3d2ad; --ink:#1a130b; --muted:#5a4930; --hair:#8f7a57; --rule:#b8a179; --red:#a3271c;
+  --paper:#e8ca9a; --card:#efd6ab; --ink:#1a130b; --muted:#5a4930; --hair:#8f7a57; --rule:#c4aa7c; --red:#a3271c;
   --body:"Vollkorn","EB Garamond",Garamond,"Times New Roman",serif;
   --gothic:"UnifrakturMaguntia","IM Fell English",serif;
   --fell:"IM Fell English","EB Garamond",Garamond,serif;
@@ -11,15 +11,14 @@
   --text:32em;
 }
 :root[data-theme="dark"]{
-  --paper:#94754d; --card:#a6875d; --ink:#150e06; --muted:#35260f; --hair:#5a4224; --rule:#7a5d3a; --red:#6f1409;}
+  --paper:#c69663; --card:#d2a673; --ink:#170e05; --muted:#3e2a12; --hair:#6a4a26; --rule:#9a7242; --red:#7a1508;}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --paper:#94754d; --card:#a6875d; --ink:#150e06; --muted:#35260f; --hair:#5a4224; --rule:#7a5d3a; --red:#6f1409;}}
+  --paper:#c69663; --card:#d2a673; --ink:#170e05; --muted:#3e2a12; --hair:#6a4a26; --rule:#9a7242; --red:#7a1508;}}
 :root[data-theme="light"]{color-scheme:light} :root[data-theme="dark"]{color-scheme:dark}
 
 *{box-sizing:border-box}
 html{background:var(--paper)}
-body{margin:0;background-color:var(--paper);
-  background-image:radial-gradient(ellipse 120% 95% at 50% 45%,transparent 50%,rgba(110,72,28,.32) 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3  0 0 0 0 .2  0 0 0 0 .08  0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='1200' preserveAspectRatio='none'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .45  0 0 0 0 .32  0 0 0 0 .14  0 0 0 -.5 .3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");background-attachment:fixed,scroll,fixed;background-repeat:no-repeat,repeat,no-repeat;background-size:auto,auto,cover;
+body{margin:0;background:transparent;
   color:var(--ink);font:500 19px/1.6 var(--body);
   font-variant-numeric:lining-nums proportional-nums;font-kerning:normal;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:underline;text-decoration-color:var(--hair);text-decoration-thickness:1px;text-underline-offset:.18em}
@@ -29,11 +28,11 @@ strong{font-weight:700}
 /* red margin notes, set in blackletter */
 .note{font-family:var(--gothic);color:var(--red);font-size:22px;line-height:1;margin-left:auto;padding-left:1em;white-space:nowrap}
 
-/* dark mode: an older, browner sheet of the same paper, pinned behind the page (a fixed layer, since iOS ignores fixed backgrounds) */
-:root[data-theme="dark"]::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(/assets/paper-old.jpg) center/cover no-repeat}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"])::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(/assets/paper-old.jpg) center/cover no-repeat}}
-:root[data-theme="dark"] body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .62  0 0 0 0 .44  0 0 0 0 .26  0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-color:transparent}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .62  0 0 0 0 .44  0 0 0 0 .26  0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-color:transparent}}
+/* the page is a scanned sheet, pinned behind the content (a fixed layer, since iOS ignores fixed backgrounds);
+   dark mode is an older, browner sheet with the same dark ink */
+:root::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(/assets/paper-light.jpg) center/cover no-repeat}
+:root[data-theme="dark"]::before{background-image:url(/assets/paper-dark.jpg)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"])::before{background-image:url(/assets/paper-dark.jpg)}}
 
 /* ---------- light / dark switch, top left ---------- */
 .theme-toggle{font:inherit;position:absolute;top:calc(3.5em + 4px);right:2.5em;width:40px;height:40px;padding:6px;border:0;background:none;color:var(--muted);cursor:pointer;border-radius:50%}
