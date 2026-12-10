@@ -20,6 +20,7 @@ founder skimming in 30 seconds: the plate must make the mechanism obvious at a g
 - Output exactly one file: `<svg class="plate-NAME" viewBox="0 0 540 H" role="img" aria-label="…">`
   with H between 160 and 280. It renders at ~520–560 px wide, so 1 unit ≈ 1 px. On phones it
   keeps a 500 px min-width and scrolls sideways inside its frame.
+- Plates print straight onto the page, as in an old book: no tinted fills. Outlines are unfilled; tone is hatching (class `hatch`, or fill:url(#hatch)).
 - Colours ONLY via CSS variables: var(--ink) var(--muted) var(--hair) var(--rule) var(--red)
   var(--card) var(--paper). Fonts: var(--body) (default for svg text) and var(--fellsc).
   It must work in dark mode (variables flip automatically). No hard-coded colours.

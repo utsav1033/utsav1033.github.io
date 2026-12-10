@@ -136,7 +136,7 @@ ul.ornate strong{font-weight:700;color:var(--ink)}
 .project.wide>figure{grid-column:2;grid-row:1/span 9;margin:0}
 
 /* ---------- figures, framed ---------- */
-figure{margin:.15em 0 0;background:var(--card);border:1px solid var(--hair);padding:14px 16px 12px;position:relative}
+figure{margin:.15em 0 0;background:transparent;border:1px solid var(--hair);padding:14px 16px 12px;position:relative}
 figure::before{content:"";position:absolute;inset:4px;border:1px solid var(--rule);pointer-events:none}
 .fig-title{font-family:var(--sc);font-weight:600;font-size:16px;letter-spacing:.05em;margin:0 0 8px;color:var(--ink);position:relative}
 .fig-title .n{color:var(--red);margin-right:.35em}
@@ -148,7 +148,7 @@ svg .sm{font-size:12.5px;fill:var(--muted)}
 svg .red{fill:var(--red)}
 svg .name{font-family:var(--fellsc);font-weight:400;font-size:15px;letter-spacing:.05em}
 svg .guide{fill:none;stroke:var(--hair);stroke-width:.9;stroke-dasharray:1.5 3}
-svg .hollow{fill:var(--card);stroke:var(--ink);stroke-width:1}
+svg .hollow{fill:var(--paper);stroke:var(--ink);stroke-width:1}
 svg .body{fill:var(--ink)}
 svg .ring{fill:none;stroke:var(--ink);stroke-width:.7;stroke-dasharray:1.2 2.2}
 svg .leader{fill:none;stroke:var(--hair);stroke-width:.8}
@@ -168,10 +168,12 @@ svg .tick{stroke:var(--hair);stroke-width:.7}
 svg .track{fill:none;stroke:var(--ink);stroke-width:1.3}
 svg .track-r{fill:none;stroke:var(--red);stroke-width:1.1}
 svg .xmark{fill:none;stroke:var(--red);stroke-width:1.3}
-svg .bx{fill:var(--card);stroke:var(--ink);stroke-width:1}
-svg .bx-r{fill:var(--card);stroke:var(--red);stroke-width:1.1}
+svg .bx{fill:none;stroke:var(--ink);stroke-width:1}
+svg .bx-r{fill:none;stroke:var(--red);stroke-width:1.1}
 svg .lnr{fill:none;stroke:var(--red);stroke-width:1.1}
 
+/* plates print straight onto the page, like an old book: ink outlines, hatching for tone */
+svg .hatch{fill:url(#hatch)}
 /* each plate carries its own scoped <style> and motion; see tools/plates/ */
 
 /* ---------- lists: writing, publications, education ---------- */

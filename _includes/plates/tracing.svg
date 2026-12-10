@@ -7,7 +7,7 @@
 .plate-tracing .stp-r{fill:none;stroke:var(--red);stroke-width:2.2}
 .plate-tracing .cap{fill:none;stroke:var(--ink);stroke-width:1}
 .plate-tracing .cap-r{fill:none;stroke:var(--red);stroke-width:1}
-.plate-tracing .wait{fill:var(--card);stroke:var(--ink);stroke-width:.9}
+.plate-tracing .wait{fill:url(#hatch);stroke:var(--ink);stroke-width:.9}
 .plate-tracing .strm{fill:var(--ink)}
 .plate-tracing .ph{stroke:var(--muted);stroke-width:.8;opacity:0;animation:tr-ph 7s linear infinite}
 @keyframes tr-ph{0%{transform:translateX(0);opacity:0}6%{opacity:.9}70%{transform:translateX(348px);opacity:.9}88%{transform:translateX(348px);opacity:.9}100%{transform:translateX(348px);opacity:0}}

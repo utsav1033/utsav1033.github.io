@@ -21,10 +21,10 @@ def cube(cx,cy,s,cls='ray'):
 
 a(f'<svg class="plate-memory" viewBox="0 0 540 {H}" role="img" aria-label="A small belief state held in context drives the agent, which acts in the app; each change is verified, appended as a proven diff to a long ledger on disk, and folded back into the belief state. Rewinding loads the belief state from the ledger up to an earlier step instead of replaying the session.">')
 a('<style>.plate-memory .mk{fill:none;stroke:var(--muted);stroke-width:.8}'
-  '.plate-memory .tape{fill:var(--card);stroke:var(--ink);stroke-width:1}'
+  '.plate-memory .tape{fill:none;stroke:var(--ink);stroke-width:1}'
   '.plate-memory .ent{stroke:var(--ink);stroke-width:.7}'
   '.plate-memory .ent-r{stroke:var(--red);stroke-width:.9}'
-  '.plate-memory .gate{fill:var(--card);stroke:var(--ink);stroke-width:1.1}'
+  '.plate-memory .gate{fill:none;stroke:var(--ink);stroke-width:1.1}'
   '.plate-memory .chk{fill:none;stroke:var(--ink);stroke-width:1.3}'
   '.plate-memory .slot{fill:none;stroke:var(--ink);stroke-width:.8;stroke-dasharray:1.5 2}'
   '.plate-memory .head{fill:var(--ink);animation:mhead 7s ease-in-out infinite}'
@@ -83,7 +83,7 @@ while x<tx2-step: ents.append(x); x+=step
 kx=tx1+step*16  # rewind target entry
 d=' '.join(f'M {e} {ty1} V {ty2}' for e in ents if e!=kx)
 a(f'<path class="ent" d="{d}"/>')
-a(f'<rect x="{brk1}" y="{ty1-3}" width="{brk2-brk1}" height="{ty2-ty1+6}" style="fill:var(--card)"/>')
+a(f'<rect x="{brk1}" y="{ty1-3}" width="{brk2-brk1}" height="{ty2-ty1+6}" style="fill:none"/>')
 a(f'<path class="ray" d="M {brk1-2} {ty2+4} L {brk1+4} {ty1-4} M {brk2-4} {ty2+4} L {brk2+2} {ty1-4}"/>')
 # newest entry (head) + slot being appended
 hx=tx2-step

@@ -26,7 +26,7 @@ A(f'<svg class="plate-triton" viewBox="0 0 540 {H}" role="img" aria-label="Share
   'TPU: 4-bit matmul goes from 21% under XLA to 62% evolved, 2.9 times faster; RMSNorm 58% to 79%, 1.36 times; SwiGLU stays at 81%. '
   'T4: 4-bit matmul goes from 4% under torch.compile to 48%, 12 times faster; RMSNorm and SwiGLU stay level at 71% and 76%.">')
 A('''<style>
-.plate-triton .base{fill:var(--card);stroke:var(--ink);stroke-width:1}
+.plate-triton .base{fill:var(--paper);stroke:var(--ink);stroke-width:1}
 .plate-triton .evo{fill:var(--ink)}
 .plate-triton .evo-r{fill:var(--red)}
 .plate-triton .bar{fill:none;stroke:var(--ink);stroke-width:1.2}
