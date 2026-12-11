@@ -31,9 +31,9 @@
   note: A model as a computer
   items:
     - points:
-        - "Doom, running inside a language model. Nothing is trained: the weights are set by hand so every token the model writes is one step of a small computer."
-        - "Doom needed megabytes and the machine had 32 KB, so its memory grew to **12 MB** and the model from 11 layers to 328."
-        - "Skipping the layers that provably can’t change the next token made it **47× faster**. It has drawn its first **41 frames**, each pixel-for-pixel what the real machine draws."
+        - "The original 1993 Doom, running inside a language model with Qwen3.5’s architecture. Every token the model writes is one step of the game."
+        - "Nothing is trained: the weights are set by hand so the model works as a computer ([Qwenputer](https://github.com/divagr18/qwenputer)). I grew its memory from 32 KB to 12 MB so Doom would fit."
+        - "It has booted Doom and drawn its first **41 frames**, each pixel-for-pixel what the real machine draws."
       plate: qwendoom
       fig: 5
       title: The model is the machine
