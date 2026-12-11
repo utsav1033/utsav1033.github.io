@@ -1,13 +1,13 @@
-# Open source: agent, memory and kernel repos I contribute to. kind is the small tag beside the name.
+# Open source: what I did in each repo. kind is the small tag beside the name; url goes to the PR.
 - name: MLX
-  url: https://github.com/ml-explore/mlx
-  kind: kernels
-  text: Apple’s array framework for machine learning on Apple silicon.
+  url: https://github.com/ml-explore/mlx/pull/4861
+  kind: merged · reviewed
+  text: "Merged: bool support in the Metal sort kernels. Reviewed two merged Metal PRs: quantized matmul kernels and a cross-entropy gradient fix."
 - name: KernelBench
-  url: https://github.com/ScalingIntelligence/KernelBench
-  kind: kernels
-  text: Stanford’s benchmark for whether LLMs can write fast, correct GPU kernels.
+  url: https://github.com/ScalingIntelligence/KernelBench/pull/173
+  kind: open pr
+  text: "Draws fresh inputs for every timed call, so a kernel can’t look fast by memoizing its inputs."
 - name: mem0
-  url: https://github.com/mem0ai/mem0
-  kind: agent memory
-  text: The memory layer that lets AI agents remember across sessions.
+  url: https://github.com/mem0ai/mem0/pull/6449
+  kind: reviewed
+  text: "Reviewed a fix that gives the reranker the full candidate pool instead of the truncated top-k."
