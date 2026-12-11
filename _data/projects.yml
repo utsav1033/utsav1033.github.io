@@ -18,8 +18,8 @@
   note: Tiny programs
   items:
     - points:
-        - "SmolLM2-135M, run by **2,946 bytes** of C: small enough to fit in one QR code."
-        - "It reads the original model files and writes the same tokens as the Hugging Face reference."
+        - "An LLM inference engine small enough to fit in a QR code: **2,946 bytes** of C."
+        - "It runs SmolLM2-135M straight from the original model files, and writes the same tokens as the Hugging Face reference."
         - "It started at 67,976 bytes. Eighteen cuts, each checked before the next, made it **23× smaller**."
       plate: bytesized
       fig: 4
