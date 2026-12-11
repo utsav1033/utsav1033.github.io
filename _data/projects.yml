@@ -5,10 +5,9 @@
   wide: true
   items:
     - points:
-        - "An agent loop that writes LLM decode kernels (4-bit matmul, RMSNorm, SwiGLU) for an NVIDIA T4 in Triton and a Google TPU v5e in Pallas, and keeps a kernel only if it beats the compiler."
-        - "Each draft runs in its own process and must pass five checks before it is timed: no PyTorch fallbacks, odd shapes, overflow, and bit-identical reruns. Speed is scored against the chip’s memory bandwidth, not against slow eager mode."
-        - "The 4-bit matmul ended **12× faster than torch.compile** on the T4 and **2.9× faster than XLA** on the TPU. RMSNorm and SwiGLU barely moved: the compilers were already close to the limit."
-        - "The TPU win came from one cast. Unsigned-to-float is emulated in software there and signed is a single instruction; 4-bit values are never negative, so casting through int32 took it from 0.35 to 0.23 ms."
+        - "An agent that writes LLM decode kernels for an NVIDIA T4 (Triton) and a Google TPU v5e (Pallas), and keeps a kernel only if it beats the compiler."
+        - "At Llama-70B shapes, its 4-bit matmul runs **2.9× faster than XLA** on the TPU; on the T4 it is **12× faster than torch.compile**. The TPU win came from one cast: going through int32 swaps a software-emulated conversion for a single instruction."
+        - "No kernel gets timed until it passes five checks (no PyTorch fallbacks, odd shapes, overflow, identical reruns), and speed is scored against the chip’s bandwidth limit, not slow eager mode."
       plate: triton
       fig: 3
       title: Where the headroom was
