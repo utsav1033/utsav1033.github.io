@@ -136,7 +136,7 @@ ul.ornate strong{font-weight:700;color:var(--ink)}
 
 /* ---------- figures, framed ---------- */
 figure{margin:.15em 0 0;background:transparent;border:1px solid var(--hair);padding:14px 16px 12px;position:relative}
-figure::before{content:"";position:absolute;inset:4px;border:1px solid var(--rule);pointer-events:none}
+figure{outline:1px solid var(--rule);outline-offset:-5px}
 .fig-title{font-family:var(--sc);font-weight:600;font-size:16px;letter-spacing:.05em;margin:0 0 8px;color:var(--ink);position:relative}
 .fig-title .n{color:var(--red);margin-right:.35em}
 figure svg{display:block;width:100%;height:auto;position:relative}
