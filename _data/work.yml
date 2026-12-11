@@ -2,9 +2,9 @@
   url: https://alma.inc
   when: June – Dec 2026
   note: Computer use
-  lead: >-
-    I worked on designing and building agents for general computer use, then owned their
-    long-horizon memory and evals.
+  points:
+    - Worked on designing and building agents for general computer use.
+    - Designed long-horizon memory so agents can see long jobs through in CAD and creative software like AutoCAD and Blender.
   items:
     - name: Memory that lasts a whole project
       text: >-
