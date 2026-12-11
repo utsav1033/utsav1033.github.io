@@ -3,7 +3,7 @@ links:
   - { label: Email,    url: "mailto:utsavkhairnar14@gmail.com" }
   - { label: GitHub,   url: "https://github.com/utsav1033" }
   - { label: LinkedIn, url: "https://linkedin.com/in/utsav-khairnar" }
-  - { label: Resume,   url: "/resume.pdf" }
+  - { label: Resume,   url: "/resume.pdf?v=20261211" }
 # The intro under the name: one paragraph per line.
 points:
   - Hi, I’m Utsav, a systems and ML engineer.
