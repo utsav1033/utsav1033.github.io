@@ -46,8 +46,8 @@
   items:
     - points:
         - "A CLI that finds where voice agents fail: it reads call transcripts and pulls out what callers asked for that the agent has no answer to."
-        - "For each gap, it drafts the missing node for the agent’s flow."
-        - "In 298 test calls, **49% asked for something the flow couldn’t handle.**"
+        - "It embeds what each caller said, clusters the calls by meaning to discover intents (instead of sorting them into a fixed list), and matches each cluster to the agent’s flow. Clusters with no match are the gaps, and each one gets a drafted node."
+        - "On 298 test calls with three gaps planted, it found two, straight from the transcripts."
       plate: flowgap
       fig: 6
       title: Where calls leak

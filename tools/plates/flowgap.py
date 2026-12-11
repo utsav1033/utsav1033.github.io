@@ -45,7 +45,7 @@ for name,y,c in rows:
     o.append(f'<text x="{LX}" y="{y+5}">{name}</text>')
 o.append(f'<circle class="ghost" cx="{NX}" cy="{GY}" r="5"/>')
 o.append(f'<text class="red" x="{LX}" y="{GY+5}">Lab reports</text>')
-o.append(f'<text class="sm red" x="{LX+70}" y="{GY+5}">drafted node</text>')
+o.append(f'<text class="sm red" x="{LX+84}" y="{GY+5}">drafted node</text>')
 style='''<style>
 .plate-flowgap .ghost{fill:var(--paper);stroke:var(--red);stroke-width:1.2;stroke-dasharray:2.4 1.8}
 .plate-flowgap .m{stroke:var(--muted);stroke-width:.8;stroke-dasharray:1.2 2.6}

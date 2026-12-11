@@ -56,5 +56,5 @@
 <text x="324" y="205">Prescription refill</text>
 <circle class="ghost" cx="312" cy="232" r="5"/>
 <text class="red" x="324" y="237">Lab reports</text>
-<text class="sm red" x="394" y="237">drafted node</text>
+<text class="sm red" x="408" y="237">drafted node</text>
 </svg>
