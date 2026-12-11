@@ -181,8 +181,13 @@ svg .hatch{fill:url(#hatch)}
 .list .head{display:flex;justify-content:space-between;align-items:baseline;gap:1em}
 .list .sub{color:var(--muted);font-size:18px;margin:.05em 0 0}
 .empty{color:var(--muted)}
-/* lining figures, so the zero in mem0 never reads as an o */
-.oss .t-name{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+/* open source: what the project is, then what I did there */
+.oss{list-style:none;margin:0;padding:0;max-width:var(--text)}
+.oss li{padding:.45em 0;border-bottom:1px dotted var(--hair)}
+.oss li:last-child{border-bottom:0}
+.oss-head{margin:0}
+.oss-name{font-family:var(--caslon);font-size:18px}
+.oss-did{margin:.15em 0 0;color:var(--muted);font-size:17px;line-height:1.45}
 /* one-line lists: open source */
 .things{list-style:none;margin:0;padding:0;max-width:44em}
 .things li{display:grid;grid-template-columns:10em 7em 1fr;gap:0 1em;align-items:baseline;padding:.35em 0;border-bottom:1px dotted var(--hair)}

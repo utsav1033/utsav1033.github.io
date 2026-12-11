@@ -15,7 +15,7 @@ layout: default
 
 <section>
 {% include section-title.html id="open-source" title="Open source" icon="branch" %}
-<ul class="things oss">{% for x in site.data.oss %}<li><span class="t-name"><a href="{{ x.url }}">{{ x.name }}</a></span><span class="t-kind">{{ x.kind }}</span><span class="t-text">{{ x.text }}</span></li>{% endfor %}</ul>
+<ul class="oss">{% for x in site.data.oss %}<li><p class="oss-head"><a class="oss-name" href="{{ x.url }}">{{ x.name }}</a> – {{ x.about }}</p><p class="oss-did">{{ x.did }}</p></li>{% endfor %}</ul>
 </section>
 
 <section>
