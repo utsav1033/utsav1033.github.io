@@ -5,7 +5,7 @@
   points:
     - Worked on designing and building agents for general computer use.
     - Designed long-horizon memory so agents can see long jobs through in CAD and creative software like AutoCAD and Blender.
-    - Built evals to make the agents work reliably.
+    - Built the evals that show where agents break on real jobs, so reliability is measured, not guessed.
   items:
     - name: Memory that lasts a whole project
       text: >-
