@@ -1,0 +1,89 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+@page{size:Letter;margin:0.4in 0.55in 0.35in}
+*{box-sizing:border-box}
+body{font-family:"STIX Two Text",serif;font-size:9.15pt;line-height:1.24;color:#000;margin:0}
+a{color:inherit;text-decoration:none}
+h1{font-size:15pt;font-weight:700;text-align:center;margin:0 0 3pt}
+.contact{text-align:center;font-size:8.3pt;margin:0 0 8pt}
+.contact span{white-space:nowrap}.contact span+span{margin-left:.9em}
+h2{font-size:10.5pt;font-weight:700;margin:7pt 0 2.5pt;padding-bottom:1pt;border-bottom:.6pt solid #000}
+.row{display:flex;justify-content:space-between;align-items:baseline}
+.role{font-weight:700}
+.role .org{font-weight:400}
+.date,.link{font-style:italic;font-size:9pt}
+.sub{font-style:italic;font-size:9pt;margin:0 0 1pt}
+ul{margin:1pt 0 4pt;padding-left:1.15em}
+li{margin:0 0 1pt}
+li::marker{content:"\2022\00a0\00a0"}
+b{font-weight:700}
+.skills{display:grid;grid-template-columns:7.2em 1fr;gap:0 .6em;margin:0}
+.skills dt{font-weight:700}.skills dd{margin:0}
+</style></head><body>
+<h1>Utsav Khairnar</h1>
+<p class="contact"><span>Bangalore, India</span><span>+91 7226008635</span><span><a href="mailto:utsavkhairnar14@gmail.com">utsavkhairnar14@gmail.com</a></span><span><a href="https://github.com/utsav1033">github.com/utsav1033</a></span><span><a href="https://linkedin.com/in/utsav-khairnar">linkedin.com/in/utsav-khairnar</a></span><span><a href="https://utsav1033.github.io">utsav1033.github.io</a></span></p>
+
+<h2>Experience</h2>
+<div class="row"><span class="role">Engineering Intern <span class="org">| Alma (Memfold AI), backed by Peak XV</span></span><span class="date">Jul 2026 – Dec 2026</span></div>
+<p class="sub">Bangalore, On-site</p>
+<ul>
+<li>Replaced the computer-use agent’s 72k-character LLM planner with a one-pass classifier over <b>27 tools</b>: task time <b>33.2 s → 19.2 s</b>, p50 decision latency <b>765 → 388 ms</b>, <b>5k fewer tokens</b> per turn</li>
+<li>Solved fast/slow model sync: a fast model acts on screen while the main model writes its plan. Built the sync layer that skips repeated steps, drops plans made stale by wrong steps, and verifies every send or delete before it runs. Fastest end-to-end task <b>27 s → 19 s</b></li>
+<li>Built long-horizon memory for multi-step tasks in creative and CAD apps: working context in memory, task state checkpointed to disk, so tasks survive context-window limits</li>
+<li>Ported the multi-agent layer into a dictation app currently used by 30 beta users, as a standalone <b>Rust</b> binary, optimized for speed and disk footprint</li>
+</ul>
+<div class="row"><span class="role">ML Engineer Intern <span class="org">| Reliance Industries Ltd.</span></span><span class="date">Dec 2025 – Mar 2026</span></div>
+<p class="sub">Navi Mumbai, On-site</p>
+<ul>
+<li>Fixed the PDF-parsing microservice (OCR + local LLM) for the internal Letter-of-Credit (trade finance) scrutiny tool: <b>72 s → 23 s</b> per document, <b>3,000+ documents a day</b> for <b>230 sales executives</b> across India</li>
+<li>Salt production forecasting (XGBoost) on <b>10 years</b> of data across <b>6 regions</b>: <b>27% more accurate</b> than baseline, served via FastAPI with per-region dashboards and alerts for production planning</li>
+</ul>
+<div class="row"><span class="role">Full-Stack Developer (Freelance) <span class="org">| Brydgework</span></span><span class="date">Apr 2026 – May 2026</span></div>
+<p class="sub">New Delhi, Remote</p>
+<ul>
+<li>Co-built a donation platform sized for <b>4k monthly active users</b>: Next.js, JWT auth, payment gateway</li>
+<li>Owned deployment: Dockerized on a VPS behind Nginx (reverse proxy, SSL termination)</li>
+</ul>
+
+<h2>Projects</h2>
+<div class="row"><span class="role">triton-evo-agent: an agent that evolves GPU and TPU kernels</span><span class="link"><a href="https://github.com/utsav1033/triton-evo-agent">github.com/utsav1033/triton-evo-agent</a></span></div>
+<ul>
+<li>Agent loop that writes LLM decode kernels (4-bit GEMV, RMSNorm, SwiGLU) in Triton for an NVIDIA T4 and JAX Pallas for a Google TPU v5e, and keeps a kernel only if it beats the compiler</li>
+<li>4-bit GEMV <b>2.90× faster than XLA</b> on TPU v5e at Llama-70B shapes (<b>61.8%</b> of peak HBM bandwidth); <b>12× faster than torch.compile</b> on T4</li>
+<li>Every candidate runs in an isolated subprocess through a <b>5-stage anti-cheat verifier</b> (no PyTorch fallbacks, M=1 and odd shapes, overflow, determinism) and is scored against the HBM roofline, not eager mode</li>
+</ul>
+<div class="row"><span class="role">bytesized: an LLM inference engine that fits in a QR code</span><span class="link"><a href="https://github.com/utsav1033/bytesized">github.com/utsav1033/bytesized</a></span></div>
+<ul>
+<li><b>2,946 bytes</b> of C that run SmolLM2-135M from the original model files, token-for-token identical to the Hugging Face reference</li>
+<li>Cut from 67,976 bytes to fit (<b>23× smaller</b>) in 18 steps, each verified before the next</li>
+</ul>
+<div class="row"><span class="role">FlowGap: finds what a voice AI agent can’t handle</span><span class="link"><a href="https://github.com/utsav1033/flowgap">github.com/utsav1033/flowgap</a></span></div>
+<ul>
+<li>CLI that reads a voice agent’s call transcripts, finds the caller intents its flow has no node for (calls that quietly end in a human transfer), and drafts the fix</li>
+<li>Offline pipeline: MiniLM embeddings, UMAP + HDBSCAN intent discovery, semantic matching to the declared flow</li>
+<li>On <b>298 transcripts</b> with 3 planted gaps, recovered 2 at <b>90–100% cluster purity</b>; UMAP cut clustering noise <b>54.7% → 3.7%</b></li>
+</ul>
+
+<h2>Skills</h2>
+<dl class="skills">
+<dt>Languages</dt><dd>Python, Rust, Swift, TypeScript, Java, C++, SQL</dd>
+<dt>AI / Inference</dt><dd>Triton, JAX Pallas, Metal, MLX, vLLM, llama.cpp</dd>
+<dt>Backend</dt><dd>FastAPI, Spring Boot, Next.js, Angular</dd>
+<dt>ML</dt><dd>PyTorch, TensorFlow, NumPy, scikit-learn, XGBoost, OCR</dd>
+<dt>Databases</dt><dd>SQLite, Postgres, MySQL, Redis</dd>
+<dt>Infra</dt><dd>Linux, Docker, AWS, Azure DevOps, GitHub Actions, Nginx, CI/CD</dd>
+</dl>
+
+<h2>Education</h2>
+<div class="row"><span class="role">B.Tech in Computer Engineering</span><span class="date">2022 – 2026</span></div>
+<p class="sub" style="font-style:normal">Pillai College of Engineering, University of Mumbai</p>
+
+<h2>Publications</h2>
+<div class="row"><span class="role">Akshara: Contextual Transliteration of Brahmi Using Deep Learning</span><span class="link"><a href="https://ieeexplore.ieee.org/document/11437445">ieeexplore.ieee.org/document/11437445</a></span></div>
+<p class="sub">ICNTE 2026, IEEE</p>
+<ul>
+<li>Brahmi → Devanagari → English: OCR, a deep learning transliterator trained on <b>22,000+</b> samples of <b>272 characters</b>, and a Bi-LSTM translator. Presented Jan 2026, published in IEEE Xplore</li>
+</ul>
+</body></html>
