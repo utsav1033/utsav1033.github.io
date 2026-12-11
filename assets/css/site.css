@@ -26,7 +26,8 @@ a{color:inherit;text-decoration:underline;text-decoration-color:var(--hair);text
 a:hover{color:var(--red);text-decoration-color:var(--red)}
 p{margin:0 0 .7em}
 strong{font-weight:700}
-/* red margin notes, set in blackletter */
+/* red margin notes, set in blackletter; in a full-width job they sit beside the dates */
+.entry .note{margin-left:0;padding-left:0}
 .note{font-family:var(--gothic);color:var(--red);font-size:22px;line-height:1;margin-left:auto;padding-left:1em;white-space:nowrap}
 
 /* in the dark the grain is grey, not brown */
