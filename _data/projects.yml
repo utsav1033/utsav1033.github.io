@@ -45,7 +45,8 @@
   note: Voice agents
   items:
     - points:
-        - "A voice agent can only handle what someone wrote a node for. flowgap reads its call transcripts, finds what callers actually wanted, and drafts the missing nodes."
+        - "A CLI that finds where voice agents fail: it reads call transcripts and pulls out what callers asked for that the agent has no answer to."
+        - "For each gap, it drafts the missing node for the agent’s flow."
         - "In 298 test calls, **49% asked for something the flow couldn’t handle.**"
       plate: flowgap
       fig: 6
